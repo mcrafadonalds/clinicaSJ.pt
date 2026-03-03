@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica São Jorge | Corpo, Mente e Alma</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#fdf9f0',
+                            100: '#f9f0d9',
+                            200: '#f3e0b3',
+                            300: '#ecc980',
+                            400: '#e3b04f',
+                            500: '#d49a2e',
+                            600: '#b87f24',
+                            700: '#94631f',
+                            800: '#7a501e',
+                            900: '#65421b',
+                        },
+                        sand: {
+                            50: '#faf8f5',
+                            100: '#f5f0e8',
+                            200: '#ebe0d0',
+                            300: '#decbb0',
+                            400: '#d0b08d',
+                            500: '#c2966d',
+                            600: '#b07d56',
+                            700: '#936446',
+                            800: '#7a533d',
+                            900: '#644534',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-in-left {
+            animation: slideInLeft 0.8s ease-out;
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #d49a2e 0%, #b87f24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+        }
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        .service-icon {
+            transition: transform 0.4s ease;
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: #d49a2e;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .blob {
+            position: absolute;
+            filter: blur(40px);
+            opacity: 0.4;
+            animation: float 10s infinite ease-in-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+        .testimonial-card {
+            transition: transform 0.3s ease;
+        }
+        .testimonial-card:hover {
+            transform: scale(1.02);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #d49a2e 0%, #b87f24 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 154, 46, 0.3);
+        }
+        .section-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .section-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-sand-50 smooth-scroll overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 border-2 border-gold-600 rounded-full flex items-center justify-center">
+                        <span class="font-serif text-gold-700 font-semibold text-lg">SJ</span>
+                    </div>
+                    <span class="font-serif text-2xl font-medium text-gray-900 tracking-wide">Clínica São Jorge</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="nav-link text-sm font-medium text-gray-700 hover:text-gold-700 transition-colors">Início</a>
+                    <a href="#sobre" class="nav-link text-sm font-medium text-gray-700 hover:text-gold-700 transition-colors">Sobre Nós</a>
+                    <a href="#servicos" class="nav-link text-sm font-medium text-gray-700 hover:text-gold-700 transition-colors">Serviços</a>
+                    <a href="#equipa" class="nav-link text-sm font-medium text-gray-700 hover:text-gold-700 transition-colors">Equipa</a>
+                    <a href="#testemunhos" class="nav-link text-sm font-medium text-gray-700 hover:text-gold-700 transition-colors">Testemunhos</a>
+                    <a href="#contacto" class="btn-primary text-white px-6 py-2.5 rounded-full text-sm font-medium shadow-lg">Marcar Consulta</a>
+                </div>
+
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-effect border-t border-gray-100 mt-4">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#inicio" class="block py-2 text-gray-700 hover:text-gold-700">Início</a>
+                <a href="#sobre" class="block py-2 text-gray-700 hover:text-gold-700">Sobre Nós</a>
+                <a href="#servicos" class="block py-2 text-gray-700 hover:text-gold-700">Serviços</a>
+                <a href="#equipa" class="block py-2 text-gray-700 hover:text-gold-700">Equipa</a>
+                <a href="#contacto" class="block py-2 text-gold-700 font-medium">Marcar Consulta</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 bg-gradient-to-br from-sand-50 via-white to-gold-50"></div>
+        <div class="blob bg-gold-200 w-96 h-96 rounded-full top-0 left-0 -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="blob bg-sand-200 w-80 h-80 rounded-full bottom-0 right-0 translate-x-1/3 translate-y-1/3 animation-delay-2000"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8 slide-in-left">
+                    <div class="inline-block">
+                        <span class="text-gold-600 font-medium tracking-widest text-sm uppercase mb-2 block">Desde 2014</span>
+                        <div class="h-0.5 w-20 bg-gold-500"></div>
+                    </div>
+                    
+                    <h1 class="font-serif text-5xl lg:text-7xl font-light text-gray-900 leading-tight">
+                        Corpo, Mente <br>
+                        <span class="text-gradient font-medium">e Alma</span>
+                    </h1>
+                    
+                    <p class="text-lg text-gray-600 leading-relaxed max-w-lg font-light">
+                        Mais de uma década de excelência em cuidados estéticos e bem-estar. 
+                        Tratamentos não invasivos de vanguarda para realçar a sua beleza natural 
+                        na Póvoa de Santa Iria.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#servicos" class="btn-primary text-white px-8 py-4 rounded-full font-medium shadow-lg inline-flex items-center gap-2">
+                            Ver Tratamentos
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#contacto" class="border-2 border-gold-600 text-gold-700 px-8 py-4 rounded-full font-medium hover:bg-gold-50 transition-colors">
+                            Contactar
+                        </a>
+                    </div>
+
+                    <div class="flex items-center gap-8 pt-8 border-t border-gray-200">
+                        <div>
+                            <p class="font-serif text-3xl text-gold-700 font-medium">12+</p>
+                            <p class="text-sm text-gray-500">Anos de Experiência</p>
+                        </div>
+                        <div class="h-12 w-px bg-gray-300"></div>
+                        <div>
+                            <p class="font-serif text-3xl text-gold-700 font-medium">2</p>
+                            <p class="text-sm text-gray-500">Espaços Físicos</p>
+                        </div>
+                        <div class="h-12 w-px bg-gray-300"></div>
+                        <div>
+                            <p class="font-serif text-3xl text-gold-700 font-medium">100%</p>
+                            <p class="text-sm text-gray-500">Satisfação</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&auto=format&fit=crop&q=80" 
+                             alt="Tratamento Estético" 
+                             class="w-full h-[600px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                    </div>
+                    
+                    <!-- Floating Card -->
+                    <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-xl max-w-xs hidden lg:block">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="flex text-gold-500">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <span class="text-sm font-medium text-gray-600">5.0</span>
+                        </div>
+                        <p class="text-gray-700 text-sm italic">"Excelente atendimento e resultados incríveis. Recomendo vivamente!"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="py-24 bg-white section-reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=400&auto=format&fit=crop&q=80" 
+                             alt="Clínica Interior" 
+                             class="rounded-2xl shadow-lg w-full h-64 object-cover mt-12">
+                        <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=400&auto=format&fit=crop&q=80" 
+                             alt="Tratamento" 
+                             class="rounded-2xl shadow-lg w-full h-64 object-cover">
+                    </div>
+                    <div class="absolute -z-10 inset-0 bg-gold-100 rounded-3xl transform translate-x-4 translate-y-4"></div>
+                </div>
+
+                <div class="space-y-6">
+                    <span class="text-gold-600 font-medium tracking-widest text-sm uppercase">Sobre Nós</span>
+                    <h2 class="font-serif text-4xl lg:text-5xl font-light text-gray-900">
+                        Um novo posicionamento,<br>
+                        <span class="text-gradient">a mesma missão</span>
+                    </h2>
+                    <p class="text-gray-600 leading-relaxed text-lg">
+                        Ao longo dos últimos 12 anos, a Clínica S. Jorge construiu uma história marcada pela confiança 
+                        e pelo compromisso com o bem-estar integral. Hoje, essa história entra numa nova fase.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed">
+                        O rebranding da Clínica S. Jorge não é apenas uma mudança visual: é a afirmação clara de uma 
+                        identidade mais madura, alinhada com a excelência dos cuidados que sempre prestou, sustentada 
+                        nos três pilares fundamentais: <strong>corpo, mente e alma</strong>.
+                    </p>
+                    
+                    <div class="grid grid-cols-3 gap-6 pt-6">
+                        <div class="text-center p-4 rounded-lg bg-sand-50">
+                            <i data-lucide="heart" class="w-8 h-8 text-gold-600 mx-auto mb-2"></i>
+                            <p class="font-medium text-gray-900">Corpo</p>
+                        </div>
+                        <div class="text-center p-4 rounded-lg bg-sand-50">
+                            <i data-lucide="brain" class="w-8 h-8 text-gold-600 mx-auto mb-2"></i>
+                            <p class="font-medium text-gray-900">Mente</p>
+                        </div>
+                        <div class="text-center p-4 rounded-lg bg-sand-50">
+                            <i data-lucide="sparkles" class="w-8 h-8 text-gold-600 mx-auto mb-2"></i>
+                            <p class="font-medium text-gray-900">Alma</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicos" class="py-24 bg-sand-50 section-reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-gold-600 font-medium tracking-widest text-sm uppercase">Os Nossos Tratamentos</span>
+                <h2 class="font-serif text-4xl lg:text-5xl font-light text-gray-900 mt-4 mb-6">
+                    Cuidado com <span class="text-gradient">intenção terapêutica</span>
+                </h2>
+                <p class="text-gray-600 text-lg">
+                    Com o que há de mais rigoroso em estética não invasiva, realçamos a sua beleza. 
+                    O seu bem-estar é sempre a nossa prioridade.
+                </p>
+            </div>
+
+            <!-- Service Categories -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12" id="service-tabs">
+                <button onclick="filterServices('facial')" class="service-tab active px-6 py-3 rounded-full border border-gold-300 text-gold-800 hover:bg-gold-500 hover:text-white transition-all data-[active=true]:bg-gold-600 data-[active=true]:text-white" data-active="true">
+                    Facial
+                </button>
+                <button onclick="filterServices('corporal')" class="service-tab px-6 py-3 rounded-full border border-gold-300 text-gold-800 hover:bg-gold-500 hover:text-white transition-all">
+                    Corporal
+                </button>
+                <button onclick="filterServices('hifu')" class="service-tab px-6 py-3 rounded-full border border-gold-300 text-gold-800 hover:bg-gold-500 hover:text-white transition-all">
+                    HIFU
+                </button>
+                <button onclick="filterServices('depilacao')" class="service-tab px-6 py-3 rounded-full border border-gold-300 text-gold-800 hover:bg-gold-500 hover:text-white transition-all">
+                    Depilação
+                </button>
+                <button onclick="filterServices('massagem')" class="service-tab px-6 py-3 rounded-full border border-gold-300 text-gold-800 hover:bg-gold-500 hover:text-white transition-all">
+                    Massagens
+                </button>
+            </div>
+
+            <!-- Services Grid -->
+            <div id="services-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Facial Services -->
+                <div class="service-card group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100" data-category="facial">
+                    <div class="service-icon w-14 h-14 bg-gold-50 rounded-xl flex items-center justify-center mb-4 text-gold-600">
+                        <i data-lucide="sparkles" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-gray-900 mb-2">Limpeza e Hidratação</h3>
+                    <p class="text-gray-600 text-sm mb-4">Tratamento facial básico para limpar e hidratar a pele, revitalizando-a.</p>
+                    <button class="text-gold-600 text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Saber mais <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="service-card group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100" data-category="facial">
+                    <div class="service-icon w-14 h-14 bg-gold-50 rounded-xl flex items-center justify-center mb-4 text-gold-600">
+                        <i data-lucide="zap" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-gray-900 mb-2">Microneedling Facial</h3>
+                    <p class="text-gray-600 text-sm mb-4">Microagulhas para estimular colagénio e elastina, melhorando textura.</p>
+                    <button class="text-gold-600 text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Saber mais <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="service-card group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100" data-category="facial">
+                    <div class="service-icon w-14 h-14 bg-gold-50 rounded-xl flex items-center justify-center mb-4 text-gold-600">
+                        <i data-lucide="sun" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-gray-900 mb-2">BB Glow Premium</h3>
+                    <p class="text-gray-600 text-sm mb-4">Uniformiza o tom da pele com aspeto radiante semi-permanente.</p>
+                    <button class="text-gold-600 text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Saber mais <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Corporal Services -->
+                <div class="service-card group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hidden" data-category="corporal">
+                    <div class="service-icon w-14 h-14 bg-gold-50 rounded-xl flex items-center justify-center mb-4 text-gold-600">
+                        <i data-lucide="target" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-gray-900 mb-2">Cavitação</h3>
+                    <p class="text-gray-600 text-sm mb-4">Ultrassons que quebram células de gordura para eliminar celulite.</p>
+                    <button class="text-gold-600 text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Saber mais <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="service-card group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hidden" data-category="corporal">
+                    <div class="service-icon w-14 h-14 bg-gold-50 rounded-xl flex items-center justify-center mb-4 text-gold-600">
+                        <i data-lucide="scan" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-gray-900 mb-2">Radiofrequência</h3>
+                    <p class="text-gray-600 text-sm mb-4">Ondas eletromagnéticas para promover produção de colagénio.</p>
+                    <button class="text-gold-600 text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Saber mais <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="service-card group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hidden" data-category="corporal">
+                    <div class="service-icon w-14 h-14 bg-gold-50 rounded-xl flex items-center justify-center mb-4 text-gold-600">
+                        <i data-lucide="flashlight" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-gray-900 mb-2">Lipolaser</h3>
+                    <p class="text-gray-600 text-sm mb-4">Laser de baixa intensidade para reduzir gordura localizada.</p>
+                    <button class="text-gold-600 text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Saber mais <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- HIFU Services -->
+                <div class="service-card group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hidden" data-category="hifu">
+                    <div class="service-icon w-14 h-14 bg-gold-50 rounded-xl flex items-center justify-center mb-4 text-gold-600">
+                        <i data-lucide="face" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-gray-900 mb-2">Rosto Completo HIFU</h3>
+                    <p class="text-gray-600 text-sm mb-4">Lifting e firmeza sem cirurgia com tecnologia 2.5D.</p>
+                    <button class="text-gold-600 text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Saber mais <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="service-card group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hidden" data-category="hifu">
+                    <div class="service-icon w-14 h-14 bg-gold-50 rounded-xl flex items-center justify-center mb-4 text-gold-600">
+                        <i data-lucide="user" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-gray-900 mb-2">Papada HIFU</h3>
+                    <p class="text-gray-600 text-sm mb-4">Redução da papada e melhoria do contorno facial.</p>
+                    <button class="text-gold-600 text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Saber mais <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="service-card group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hidden" data-category="hifu">
+                    <div class="service-icon w-14 h-14 bg-gold-50 rounded-xl flex items-center justify-center mb-4 text-gold-600">
+                        <i data-lucide="activity" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-gray-900 mb-2">Abdómen Completo</h3>
+                    <p class="text-gray-600 text-sm mb-4">Redução de gordura e firmeza na zona abdominal.</p>
+                    <button class="text-gold-600 text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Saber mais <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Depilação Services -->
+                <div class="service-card group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hidden" data-category="depilacao">
+                    <div class="service-icon w-14 h-14 bg-gold-50 rounded-xl flex items-center justify-center mb-4 text-gold-600">
+                        <i data-lucide="armchair" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-gray-900 mb-2">Corpo Inteiro M/H</h3>
+                    <p class="text-gray-600 text-sm mb-4">Depilação completa para homens e mulheres.</p>
+                    <button class="text-gold-600 text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Saber mais <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="service-card group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hidden" data-category="depilacao">
+                    <div class="service-icon w-14 h-14 bg-gold-50 rounded-xl flex items-center justify-center mb-4 text-gold-600">
+                        <i data-lucide="smile" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-gray-900 mb-2">Rosto Total</h3>
+                    <p class="text-gray-600 text-sm mb-4">Remoção de pelos do rosto completo.</p>
+                    <button class="text-gold-600 text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Saber mais <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="service-card group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hidden" data-category="depilacao">
+                    <div class="service-icon w-14 h-14 bg-gold-50 rounded-xl flex items-center justify-center mb-4 text-gold-600">
+                        <i data-lucide="package" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-gray-900 mb-2">Pacotes Especiais</h3>
+                    <p class="text-gray-600 text-sm mb-4">Combinações de virilha, axila e pernas.</p>
+                    <button class="text-gold-600 text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Saber mais <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Massagem Services -->
+                <div class="service-card group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hidden" data-category="massagem">
+                    <div class="service-icon w-14 h-14 bg-gold-50 rounded-xl flex items-center justify-center mb-4 text-gold-600">
+                        <i data-lucide="hand" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-gray-900 mb-2">Drenagem Linfática</h3>
+                    <p class="text-gray-600 text-sm mb-4">Estimulação do sistema linfático para reduzir inchaço.</p>
+                    <button class="text-gold-600 text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Saber mais <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="service-card group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hidden" data-category="massagem">
+                    <div class="service-icon w-14 h-14 bg-gold-50 rounded-xl flex items-center justify-center mb-4 text-gold-600">
+                        <i data-lucide="flame" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-gray-900 mb-2">Geotermal</h3>
+                    <p class="text-gray-600 text-sm mb-4">Terapia com pedras quentes e frias para relaxamento.</p>
+                    <button class="text-gold-600 text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Saber mais <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="service-card group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hidden" data-category="massagem">
+                    <div class="service-icon w-14 h-14 bg-gold-50 rounded-xl flex items-center justify-center mb-4 text-gold-600">
+                        <i data-lucide="wind" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-gray-900 mb-2">Reiki</h3>
+                    <p class="text-gray-600 text-sm mb-4">Terapia de cura energética para equilíbrio.</p>
+                    <button class="text-gold-600 text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Saber mais <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-24 bg-white section-reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-4xl lg:text-5xl font-light text-gray-900 mb-6">
+                    Por que escolher a <span class="text-gradient">Clínica S. Jorge</span>?
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-8 rounded-2xl bg-sand-50 hover:bg-gold-50 transition-colors duration-300">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-md text-gold-600">
+                        <i data-lucide="users" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-medium text-gray-900 mb-4">Atendimento Humanizado</h3>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li>Equipa treinada e especializada</li>
+                        <li>Tratamentos não invasivos</li>
+                        <li>Compromisso com resultados</li>
+                        <li>Foco no seu bem-estar</li>
+                    </ul>
+                </div>
+
+                <div class="text-center p-8 rounded-2xl bg-sand-50 hover:bg-gold-50 transition-colors duration-300">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-md text-gold-600">
+                        <i data-lucide="user-check" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-medium text-gray-900 mb-4">Acompanhamento Personalizado</h3>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li>Atendimento com empatia</li>
+                        <li>Escuta ativa individual</li>
+                        <li>Espaço com conforto</li>
+                        <li>Privacidade garantida</li>
+                    </ul>
+                </div>
+
+                <div class="text-center p-8 rounded-2xl bg-sand-50 hover:bg-gold-50 transition-colors duration-300">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-md text-gold-600">
+                        <i data-lucide="shield-check" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-medium text-gray-900 mb-4">Experiência e Segurança</h3>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li>Tecnologias de ponta</li>
+                        <li>Desde 2014 no mercado</li>
+                        <li>Resultados eficazes</li>
+                        <li>Sem desconforto</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="equipa" class="py-24 bg-sand-50 section-reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-gold-600 font-medium tracking-widest text-sm uppercase">A Nossa Equipa</span>
+                <h2 class="font-serif text-4xl lg:text-5xl font-light text-gray-900 mt-4">
+                    Profissionais de <span class="text-gradient">excelência</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="group">
+                    <div class="relative overflow-hidden rounded-2xl mb-4 bg-gray-200 aspect-[3/4]">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&auto=format&fit=crop&q=80" 
+                             alt="Diana Martinho" 
+                             class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-gray-900">Diana Martinho</h3>
+                    <p class="text-gold-600 text-sm">Estética Avançada Corpo e Rosto</p>
+                </div>
+
+                <div class="group">
+                    <div class="relative overflow-hidden rounded-2xl mb-4 bg-gray-200 aspect-[3/4]">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&auto=format&fit=crop&q=80" 
+                             alt="André Fernandes" 
+                             class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-gray-900">André Fernandes</h3>
+                    <p class="text-gold-600 text-sm">MTC e Terapêutica</p>
+                </div>
+
+                <div class="group">
+                    <div class="relative overflow-hidden rounded-2xl mb-4 bg-gray-200 aspect-[3/4]">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&auto=format&fit=crop&q=80" 
+                             alt="Maria Antunes" 
+                             class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-gray-900">Maria Antunes</h3>
+                    <p class="text-gold-600 text-sm">Estética Avançada</p>
+                </div>
+
+                <div class="group">
+                    <div class="relative overflow-hidden rounded-2xl mb-4 bg-gray-200 aspect-[3/4]">
+                        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&auto=format&fit=crop&q=80" 
+                             alt="Andreza Oliveira" 
+                             class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h3 class="font-serif text-xl font-medium text-gray-900">Andreza Oliveira</h3>
+                    <p class="text-gold-600 text-sm">Estética Avançada Corpo e Rosto</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testemunhos" class="py-24 bg-white section-reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-gold-600 font-medium tracking-widest text-sm uppercase">Testemunhos</span>
+                <h2 class="font-serif text-4xl lg:text-5xl font-light text-gray-900 mt-4">
+                    Transformação <span class="text-gradient">Real</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card bg-sand-50 p-8 rounded-2xl">
+                    <div class="flex text-gold-500 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">"Nada a acrescentar de negativo pela minha experiência 5 estrelas. Continuação de tudo de bom para todos vocês, minha querida Diana!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gold-200 rounded-full flex items-center justify-center text-gold-800 font-medium">A</div>
+                        <div>
+                            <p class="font-medium text-gray-900">Ana Silva</p>
+                            <p class="text-sm text-gray-500">Cliente desde 2020</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card bg-sand-50 p-8 rounded-2xl">
+                    <div class="flex text-gold-500 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">"A Diana é excelente, recomendo sem dúvida. O ambiente é super acolhedor e os resultados são fantásticos."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gold-200 rounded-full flex items-center justify-center text-gold-800 font-medium">M</div>
+                        <div>
+                            <p class="font-medium text-gray-900">Maria Santos</p>
+                            <p class="text-sm text-gray-500">Cliente desde 2019</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card bg-sand-50 p-8 rounded-2xl">
+                    <div class="flex text-gold-500 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">"Sem dúvida que é a minha eleição de clínica, 5 estrelas! Profissionais competentes e atenciosos."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gold-200 rounded-full flex items-center justify-center text-gold-800 font-medium">C</div>
+                        <div>
+                            <p class="font-medium text-gray-900">Carolina Mendes</p>
+                            <p class="text-sm text-gray-500">Cliente desde 2021</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotion Banner -->
+    <section class="py-16 bg-gold-600 section-reveal">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+            <h2 class="font-serif text-3xl lg:text-4xl font-light mb-4">Campanha "Traz um Amigo"</h2>
+            <p class="text-gold-100 text-lg mb-8">Traz um amigo e ganha 25% de desconto sobre o PVP individual</p>
+            <a href="#contacto" class="inline-block bg-white text-gold-700 px-8 py-4 rounded-full font-medium hover:bg-gold-50 transition-colors shadow-lg">
+                Agendar Agora
+            </a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="py-24 bg-sand-50 section-reveal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div>
+                    <span class="text-gold-600 font-medium tracking-widest text-sm uppercase">Contacto</span>
+                    <h2 class="font-serif text-4xl lg:text-5xl font-light text-gray-900 mt-4 mb-6">
+                        Venha conhecer a nossa <span class="text-gradient">nova fase</span>
+                    </h2>
+                    <p class="text-gray-600 mb-8 text-lg">
+                        Estamos na Póvoa de Santa Iria, prontos para cuidar de si com excelência. 
+                        Agende a sua consulta hoje mesmo.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md text-gold-600 flex-shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-900 mb-1">Localização</h4>
+                                <p class="text-gray-600">Póvoa de Santa Iria, Portugal</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md text-gold-600 flex-shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-900 mb-1">Telefone</h4>
+                                <p class="text-gray-600">930 414 812</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md text-gold-600 flex-shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-900 mb-1">Horário</h4>
+                                <p class="text-gray-600">Segunda a Sábado: 9h - 20h</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md text-gold-600 hover:bg-gold-600 hover:text-white transition-colors">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md text-gold-600 hover:bg-gold-600 hover:text-white transition-colors">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md text-gold-600 hover:bg-gold-600 hover:text-white transition-colors">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg">
+                    <form class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nome</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-200 outline-none transition-all" placeholder="Seu nome">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Telefone</label>
+                                <input type="tel" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-200 outline-none transition-all" placeholder="Seu telefone">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-200 outline-none transition-all" placeholder="seu@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Tratamento de Interesse</label>
+                            <select class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-200 outline-none transition-all">
+                                <option>Selecione um tratamento</option>
+                                <option>Facial</option>
+                                <option>Corporal</option>
+                                <option>HIFU</option>
+                                <option>Depilação</option>
+                                <option>Massagem</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Mensagem</label>
+                            <textarea rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-gold-500 focus:ring-2 focus:ring-gold-200 outline-none transition-all" placeholder="Como podemos ajudar?"></textarea>
+                        </div>
+                        <button type="submit" class="w-full btn-primary text-white py-4 rounded-lg font-medium shadow-lg">
+                            Enviar Pedido de Contacto
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 border border-gold-500 rounded-full flex items-center justify-center">
+                            <span class="font-serif text-gold-400 font-semibold">SJ</span>
+                        </div>
+                        <span class="font-serif text-xl font-medium">Clínica São Jorge</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed max-w-sm">
+                        Cuidamos de cada detalhe para oferecer tratamentos modernos, eficazes e práticos, 
+                        garantindo que a sua experiência seja tão leve quanto transformadora.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-medium text-gold-400 mb-4">Links Rápidos</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#sobre" class="hover:text-white transition-colors">Sobre Nós</a></li>
+                        <li><a href="#servicos" class="hover:text-white transition-colors">Serviços</a></li>
+                        <li><a href="#equipa" class="hover:text-white transition-colors">Equipa</a></li>
+                        <li><a href="#contacto" class="hover:text-white transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-medium text-gold-400 mb-4">Contacto</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>Póvoa de Santa Iria</li>
+                        <li>930 414 812</li>
+                        <li>Seg-Sáb: 9h - 20h</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">© 2024 Clínica São Jorge. Todos os direitos reservados.</p>
+                <div class="flex gap-6 text-sm text-gray-500">
+                    <a href="#" class="hover:text-white transition-colors">Política de Privacidade</a>
+                    <a href="#" class="hover:text-white transition-colors">Termos de Utilização</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-effect', 'shadow-sm');
+                navbar.classList.remove('bg-transparent', 'py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('glass-effect', 'shadow-sm', 'py-2');
+                navbar.classList.add('bg-transparent', 'py-4');
+            }
+        });
+
+        // Service Filter
+        function filterServices(category) {
+            // Update buttons
+            document.querySelectorAll('.service-tab').forEach(btn => {
+                btn.setAttribute('data-active', 'false');
+                btn.classList.remove('bg-gold-600', 'text-white');
+                btn.classList.add('text-gold-800');
+            });
+            event.target.setAttribute('data-active', 'true');
+            event.target.classList.add('bg-gold-600', 'text-white');
+            event.target.classList.remove('text-gold-800');
+
+            // Filter cards
+            document.querySelectorAll('.service-card').forEach(card => {
+                if (card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                    card.classList.add('fade-in');
+                } else {
+                    card.classList.add('hidden');
+                    card.classList.remove('fade-in');
+                }
+            });
+        }
+
+        // Intersection Observer for Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section-reveal').forEach((section) => {
+            observer.observe(section);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
